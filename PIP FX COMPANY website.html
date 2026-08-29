@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PIP FX COMPANY | Invest to Harvest</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fa;
+      color: #1b1b1b;
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    nav {
+      background: #071a2f;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #f5b700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #f5b700;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      background:
+        linear-gradient(rgba(7,26,47,0.85), rgba(7,26,47,0.88)),
+        url("https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding: 60px 8%;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: 65px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 span {
+      color: #f5b700;
+    }
+
+    .hero h2 {
+      font-size: 27px;
+      color: #f5b700;
+      margin-bottom: 20px;
+      letter-spacing: 5px;
+    }
+
+    .hero p {
+      max-width: 750px;
+      margin: auto;
+      font-size: 18px;
+      color: #e4e4e4;
+    }
+
+    .buttons {
+      margin-top: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      margin: 8px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #f5b700;
+      color: #071a2f;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: #ffd04a;
+    }
+
+    .btn-outline {
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: #071a2f;
+    }
+
+    /* GENERAL SECTION */
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #071a2f;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    /* ABOUT */
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      font-size: 17px;
+      color: #555;
+    }
+
+    /* SERVICES */
+    .services {
+      background: #eef2f6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 25px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #071a2f;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 15px;
+    }
+
+    /* WHY CHOOSE US */
+    .why-us {
+      background: #071a2f;
+      color: white;
+    }
+
+    .why-us .section-title h2 {
+      color: white;
+    }
+
+    .why-us .section-title p {
+      color: #d7dce2;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .why-item {
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .why-item h3 {
+      color: #f5b700;
+      margin-bottom: 10px;
+    }
+
+    /* REWARDS */
+    .rewards {
+      background: white;
+    }
+
+    .reward-box {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .reward {
+      padding: 30px 15px;
+      background: #f7f9fb;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #071a2f;
+    }
+
+    .reward div {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #f5b700, #ffd04a);
+      text-align: center;
+      color: #071a2f;
+    }
+
+    .cta h2 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .cta .btn {
+      background: #071a2f;
+      color: white;
+      margin-top: 25px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: white;
+    }
+
+    .contact-box {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .contact-item {
+      padding: 25px;
+      background: #f5f7fa;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .contact-item h3 {
+      color: #071a2f;
+      margin-bottom: 10px;
+    }
+
+    .contact-item a {
+      color: #071a2f;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      background: #fff8e5;
+      border-top: 1px solid #f0d98a;
+      padding: 35px 8%;
+      text-align: center;
+      color: #5c4a14;
+      font-size: 14px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #030b14;
+      color: #aaa;
+      text-align: center;
+      padding: 25px;
+    }
+
+    footer strong {
+      color: #f5b700;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero h2 {
+        font-size: 18px;
+        letter-spacing: 3px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 60px 6%;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+
+      .cta h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">PIP <span>FX</span> COMPANY</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#rewards">Rewards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+
+      <h1>PIP <span>FX</span> COMPANY</h1>
+
+      <h2>INVEST TO HARVEST</h2>
+
+      <p>
+        Empowering individuals through forex education, disciplined trading,
+        financial knowledge, and responsible participation in financial markets.
+      </p>
+
+      <div class="buttons">
+        <a href="#services" class="btn btn-primary">EXPLORE MORE</a>
+        <a href="#contact" class="btn btn-outline">CONTACT US</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="section-title">
+      <h2>Who We Are</h2>
+      <p>Building knowledge and opportunities in the financial markets.</p>
+    </div>
+
+    <div class="about-content">
+      <p>
+        PIP FX COMPANY is a financial-focused brand committed to promoting
+        forex education, market awareness, disciplined trading practices,
+        and financial growth.
+      </p>
+
+      <br>
+
+      <p>
+        Our vision is to build a community of informed and responsible
+        market participants who understand both the opportunities and
+        risks involved in financial markets.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+
+    <div class="section-title">
+      <h2>What We Offer</h2>
+      <p>Explore the different areas of the PIP FX COMPANY community.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Forex Trading</h3>
+        <p>
+          Learn about currency markets, trading strategies,
+          risk management, and market analysis.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Forex Education</h3>
+        <p>
+          Educational resources designed to help traders understand
+          the basics and advanced concepts of forex trading.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Market Analysis</h3>
+        <p>
+          Follow market insights, trading ideas, and analysis
+          for educational purposes.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Community</h3>
+        <p>
+          Connect with other individuals interested in learning
+          about forex and financial markets.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHY US -->
+  <section class="why-us">
+
+    <div class="section-title">
+      <h2>Why PIP FX COMPANY?</h2>
+
+      <p>
+        Our focus is on knowledge, discipline, transparency,
+        and responsible financial decision-making.
+      </p>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-item">
+        <h3>Knowledge</h3>
+        <p>Continuous learning and market education.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>Discipline</h3>
+        <p>Encouraging structured and responsible trading practices.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>Community</h3>
+        <p>Growing together through shared financial knowledge.</p>
+      </div>
+
+      <div class="why-item">
+        <h3>Growth</h3>
+        <p>Supporting long-term financial awareness and development.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- REWARDS -->
+  <section class="rewards" id="rewards">
+
+    <div class="section-title">
+      <h2>Investor Recognition & Rewards</h2>
+
+      <p>
+        Celebrating milestones and recognizing members of our community.
+      </p>
+    </div>
+
+    <div class="reward-box">
+
+      <div class="reward">
+        <div>👕</div>
+        Branded T-Shirts
+      </div>
+
+      <div class="reward">
+        <div>🧢</div>
+        PIP FX Caps
+      </div>
+
+      <div class="reward">
+        <div>🎁</div>
+        Gift Hampers
+      </div>
+
+      <div class="reward">
+        <div>🏆</div>
+        Special Recognition
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+  <section class="cta">
+
+    <h2>READY TO START YOUR JOURNEY?</h2>
+
+    <p>
+      Join the PIP FX COMPANY community and begin your journey
+      of learning, discipline, and financial market awareness.
+    </p>
+
+    <a href="#contact" class="btn">
+      CONTACT PIP FX COMPANY
+    </a>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>Get in touch with the PIP FX COMPANY team.</p>
+    </div>
+
+    <div class="contact-box">
+
+      <div class="contact-item">
+        <h3>📞 Call Us</h3>
+        <p>+256 779 066905</p>
+      </div>
+
+      <div class="contact-item">
+        <h3>💬 WhatsApp</h3>
+        <a href="https://wa.me/256779066905" target="_blank">
+          Chat with us
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <h3>📱 Social Media</h3>
+        <p>Follow PIP FX COMPANY</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <strong>Risk Disclaimer:</strong>
+    Trading and investing in financial markets involves risk, and losses may
+    occur. Past performance does not guarantee future results. Nothing on this
+    website should be considered a guarantee of profit or personalized financial advice.
+    Users should understand applicable risks and regulatory requirements before
+    making financial decisions.
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 <strong>PIP FX COMPANY</strong>.
+      All Rights Reserved.
+    </p>
+
+    <p>INVEST TO HARVEST 📈</p>
+  </footer>
+
+</body>
+</html>
